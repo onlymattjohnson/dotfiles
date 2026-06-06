@@ -6,7 +6,6 @@ Use this walkthrough to install the Linux Git hook setup from this repository.
 
 - Git installed.
 - Bash available at `/usr/bin/env bash`.
-- Repository cloned to `$HOME/.dotfiles`.
 
 ## 1. Clone the repository
 
@@ -18,7 +17,8 @@ git clone git@github.com:onlymattjohnson/dotfiles.git .dotfiles
 cd .dotfiles
 ```
 
-Expected result: the repository exists at `$HOME/.dotfiles`.
+Expected result: the repository exists at `$HOME/.dotfiles`. This path matters
+because `linux/install.sh` expects the repository there.
 
 ## 2. Run the top-level installer
 

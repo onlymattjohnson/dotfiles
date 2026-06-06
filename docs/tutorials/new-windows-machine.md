@@ -36,7 +36,7 @@ Expected result:
 - Chocolatey is installed or detected.
 - Packages from `windows/applications/chocolatey/packages.config` are installed or upgraded.
 - Windows Terminal is installed when `winget` is available.
-- The PowerShell profile from `windows/Microsoft.PowerShell_profile.ps1` is copied into the active profile path.
+- The PowerShell profile from `windows/user-profile/Microsoft.PowerShell_profile.ps1` is copied into the active profile path if that source file exists.
 - Git global `user.name` and `user.email` are configured if missing.
 - The Chocolatey auto-upgrade scheduled task is created.
 - The daily webpage scheduled task is installed or updated.
@@ -49,13 +49,19 @@ Expected result: the copied profile loads in the new session.
 
 ## 4. Validate scheduled automation
 
-To validate Chocolatey auto-upgrade, follow
-[Validate Chocolatey auto-upgrade](../how-to/validate-chocolatey-auto-upgrade.md).
+The dedicated Chocolatey auto-upgrade validation guide will live at
+`docs/how-to/validate-chocolatey-auto-upgrade.md` once the how-to docs are added.
 
-To inspect the daily webpage task, check:
+To immediately inspect the daily webpage task, check:
 
 ```powershell
 Get-ScheduledTask -TaskName "OpenDailyPageOnUnlock"
+```
+
+The daily webpage log appears at `$env:LOCALAPPDATA\DailyWebpage\run.log` after
+the task runs on unlock. After that happens, inspect it with:
+
+```powershell
 Get-Content "$env:LOCALAPPDATA\DailyWebpage\run.log" -Tail 20
 ```
 
@@ -63,4 +69,5 @@ Get-Content "$env:LOCALAPPDATA\DailyWebpage\run.log" -Tail 20
 
 - If `choco.exe` is not found after installation, close and reopen an Administrator PowerShell session, then rerun `.\windows\install.ps1`.
 - If Windows Terminal does not install automatically, install it manually from the Microsoft Store.
+- The installer currently looks for the PowerShell profile at `windows/user-profile/Microsoft.PowerShell_profile.ps1` and skips profile setup when that source file is missing. Future implementation can decide whether to move the profile there or update the script.
 - If scheduled tasks are missing, rerun `.\windows\install.ps1` from an Administrator PowerShell session.
