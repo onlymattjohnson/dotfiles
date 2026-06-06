@@ -36,7 +36,7 @@ Expected result:
 - Missing packages from `windows/applications/chocolatey/packages.config` are installed; packages already present may be skipped.
 - Windows Terminal is installed when `winget` is available.
 - The PowerShell profile from `windows/user-profile/Microsoft.PowerShell_profile.ps1` is copied into the active profile path if that source file exists.
-- Git global `user.name` and `user.email` are configured if missing.
+- If Git global `user.name` or `user.email` is missing, the installer prompts for it and sets it when provided; blank responses are skipped.
 - The Chocolatey auto-upgrade scheduled task is created.
 - The daily webpage scheduled task is installed or updated.
 - Any outdated Chocolatey packages are reported with a manual `choco upgrade all` suggestion.

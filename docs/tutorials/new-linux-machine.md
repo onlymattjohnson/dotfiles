@@ -5,7 +5,7 @@ Use this walkthrough to install the Linux Git hook setup from this repository.
 ## Prerequisites
 
 - Git installed.
-- Bash available at `/usr/bin/env bash`.
+- Bash available at `/bin/bash` and through `/usr/bin/env bash`.
 - The `gemini` CLI installed and configured if you want the installed `prepare-commit-msg` hook to generate commit messages. Hook installation succeeds without it.
 
 ## 1. Clone the repository
