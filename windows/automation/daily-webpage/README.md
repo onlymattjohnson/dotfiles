@@ -1,19 +1,16 @@
-# Open Daily Page on First Unlock (Windows)
+# Daily Webpage Automation
 
-## Install
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-cd windows/daily-webpage
-.\install.ps1 -TaskName "OpenDailyPageOnUnlock"
-```
+This feature opens the configured webpage once per day on workstation unlock.
 
-## Uninstall
+For task-focused instructions, use:
 
-```powershell
-cd windows/daily-webpage
-.\uninstall.ps1 -TaskName "OpenDailyPageOnUnlock" -Purge
-```
+- [Install daily webpage task](../../../docs/how-to/install-daily-webpage-task.md)
+- [Uninstall daily webpage task](../../../docs/how-to/uninstall-daily-webpage-task.md)
 
-* Scripts live in `C:\Scripts`
-* Logs at `%LOCALAPPDATA%\DailyWebpage\run.log`
-* Trigger: **On workstation unlock** (first unlock per day guarded by the PS1)
+Runtime details:
+
+- Scheduled task: `OpenDailyPageOnUnlock`
+- Copied scripts: `C:\Scripts\open_daily_page.ps1`, `C:\Scripts\open_daily_page.vbs`
+- Log: `%LOCALAPPDATA%\DailyWebpage\run.log`
+- Run guard: `%LOCALAPPDATA%\DailyWebpage\YYYY-MM-DD.flag`
+- Trigger: workstation unlock
