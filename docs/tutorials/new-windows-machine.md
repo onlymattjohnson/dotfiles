@@ -35,22 +35,24 @@ Expected result:
 - Chocolatey is installed or detected.
 - Missing packages from `windows/applications/chocolatey/packages.config` are installed; packages already present may be skipped.
 - Windows Terminal is installed when `winget` is available.
-- The PowerShell profile from `windows/user-profile/Microsoft.PowerShell_profile.ps1` is copied into the active profile path if that source file exists.
 - If Git global `user.name` or `user.email` is missing, the installer prompts for it and sets it when provided; blank responses are skipped.
 - The Chocolatey auto-upgrade scheduled task is created.
 - The daily webpage scheduled task is installed or updated.
 - Any outdated Chocolatey packages are reported with a manual `choco upgrade all` suggestion.
 
+Known limitation: the installer currently does not apply the tracked
+`windows/Microsoft.PowerShell_profile.ps1` profile because its source lookup
+does not match the tracked file layout.
+
 ## 3. Restart PowerShell
 
-Close all PowerShell and Windows Terminal windows, then reopen PowerShell 7. If
-PowerShell 7 did not install successfully, reopen the available PowerShell
-session and inspect the package installation output.
+Close all PowerShell and Windows Terminal windows, then reopen PowerShell 7 if
+it installed successfully. Otherwise, reopen the available PowerShell session
+and inspect the package installation output.
 
-Expected result: if profile setup found and copied
-`windows/user-profile/Microsoft.PowerShell_profile.ps1`, the copied profile
-loads in the new session. Otherwise, the installer logs that profile setup was
-skipped and PowerShell restarts without repo profile changes.
+Expected result: PowerShell starts normally. Because profile setup is a known
+limitation in this installer path, do not expect repo profile changes in the new
+session.
 
 ## 4. Validate scheduled automation
 
@@ -80,6 +82,6 @@ Get-Content "$env:LOCALAPPDATA\DailyWebpage\run.log" -Tail 20
 
 - If `choco.exe` is not found after installation, close and reopen an Administrator PowerShell session, then rerun `.\windows\install.ps1`.
 - If Windows Terminal does not install automatically, install it manually from the Microsoft Store.
-- The installer currently looks for the PowerShell profile at `windows/user-profile/Microsoft.PowerShell_profile.ps1` and skips profile setup when that source file is missing. Future implementation can decide whether to move the profile there or update the script.
+- The tracked PowerShell profile is not applied by the current installer path. Future implementation can decide whether to update the script or move the file layout.
 - Windows Developer Mode is only needed for future symlink-based workflows, not this installer path.
 - If scheduled tasks are missing, rerun `.\windows\install.ps1` from an Administrator PowerShell session.
