@@ -34,16 +34,19 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 Expected result:
 
 - Chocolatey is installed or detected.
-- Packages from `windows/applications/chocolatey/packages.config` are installed or upgraded.
+- Missing packages from `windows/applications/chocolatey/packages.config` are installed; packages already present may be skipped.
 - Windows Terminal is installed when `winget` is available.
 - The PowerShell profile from `windows/user-profile/Microsoft.PowerShell_profile.ps1` is copied into the active profile path if that source file exists.
 - Git global `user.name` and `user.email` are configured if missing.
 - The Chocolatey auto-upgrade scheduled task is created.
 - The daily webpage scheduled task is installed or updated.
+- Any outdated Chocolatey packages are reported with a manual `choco upgrade all` suggestion.
 
 ## 3. Restart PowerShell
 
-Close all PowerShell and Windows Terminal windows, then reopen PowerShell 7.
+Close all PowerShell and Windows Terminal windows, then reopen PowerShell 7. If
+PowerShell 7 did not install successfully, reopen the available PowerShell
+session and inspect the package installation output.
 
 Expected result: if profile setup found and copied
 `windows/user-profile/Microsoft.PowerShell_profile.ps1`, the copied profile
@@ -52,8 +55,11 @@ skipped and PowerShell restarts without repo profile changes.
 
 ## 4. Validate scheduled automation
 
-The dedicated Chocolatey auto-upgrade validation guide will live at
-`docs/how-to/validate-chocolatey-auto-upgrade.md` once the how-to docs are added.
+To validate Chocolatey auto-upgrade from the repository root, run:
+
+```powershell
+.\windows\validation\Validate-ChocoTask.ps1
+```
 
 To immediately inspect the daily webpage task, check:
 
