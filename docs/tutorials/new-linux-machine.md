@@ -1,0 +1,56 @@
+# New Linux Machine
+
+Use this walkthrough to install the Linux Git hook setup from this repository.
+
+## Prerequisites
+
+- Git installed.
+- Bash available at `/usr/bin/env bash`.
+- Repository cloned to `$HOME/.dotfiles`.
+
+## 1. Clone the repository
+
+Run:
+
+```bash
+cd "$HOME"
+git clone git@github.com:onlymattjohnson/dotfiles.git .dotfiles
+cd .dotfiles
+```
+
+Expected result: the repository exists at `$HOME/.dotfiles`.
+
+## 2. Run the top-level installer
+
+Run:
+
+```bash
+./install.sh
+```
+
+Expected result:
+
+- `install.sh` detects Linux.
+- `linux/install.sh` runs.
+- Git hooks from `linux/git-hooks/` are linked into `$HOME/.git_hooks`.
+- Git global `core.hooksPath` is set to `$HOME/.git_hooks`.
+
+## 3. Verify Git hooks
+
+Run:
+
+```bash
+git config --global core.hooksPath
+ls -la "$HOME/.git_hooks"
+```
+
+Expected result:
+
+- `git config --global core.hooksPath` prints `/home/<user>/.git_hooks` or the equivalent home path.
+- `prepare-commit-msg` is present and executable.
+
+## Recovery notes
+
+- If the installer cannot find hooks, confirm the repository is cloned at `$HOME/.dotfiles`.
+- If hooks do not run, confirm `git config --global core.hooksPath` points to `$HOME/.git_hooks`.
+- If commit message generation fails, inspect `linux/git-hooks/prepare-commit-msg`.
