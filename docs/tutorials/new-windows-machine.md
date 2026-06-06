@@ -45,7 +45,10 @@ Expected result:
 
 Close all PowerShell and Windows Terminal windows, then reopen PowerShell 7.
 
-Expected result: the copied profile loads in the new session.
+Expected result: if profile setup found and copied
+`windows/user-profile/Microsoft.PowerShell_profile.ps1`, the copied profile
+loads in the new session. Otherwise, the installer logs that profile setup was
+skipped and PowerShell restarts without repo profile changes.
 
 ## 4. Validate scheduled automation
 
