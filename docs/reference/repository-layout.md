@@ -18,4 +18,4 @@ This reference lists the main files and directories in this dotfiles repository.
 | `linux/git-hooks/prepare-commit-msg` | Git hook that uses the `gemini` CLI to generate commit message assistance from the staged diff. |
 | `common/` | Shared assets used by platform-specific scripts. |
 | `common/git-prompts/commit-prompt.txt` | Prompt used by the Git commit hook. |
-| `docs/` | Documentation tree. Current user-facing Diataxis docs live under `docs/tutorials/`, `docs/how-to/`, and `docs/reference/`; explanation docs are planned by this docs effort but no `docs/explanation/` path exists yet. Planning and design artifacts live under `docs/superpowers/`. |
+| `docs/` | Documentation tree. Current user-facing Diataxis docs live under `docs/tutorials/`, `docs/how-to/`, `docs/reference/`, and `docs/explanation/`. Planning and design artifacts live under `docs/superpowers/`. |

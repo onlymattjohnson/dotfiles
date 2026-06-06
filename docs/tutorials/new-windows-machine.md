@@ -33,7 +33,9 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 Expected result:
 
 - Chocolatey is installed or detected.
-- Missing packages from `windows/applications/chocolatey/packages.config` are installed; packages already present may be skipped.
+- The installer runs the Chocolatey package-config command for
+  `windows/applications/chocolatey/packages.config`; verify actual package
+  install/skip results in the Chocolatey output.
 - Windows Terminal is installed when `winget` is available.
 - If Git global `user.name` or `user.email` is missing, the installer prompts for it and sets it when provided; blank responses are skipped.
 - The Chocolatey auto-upgrade scheduled task is created.

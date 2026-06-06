@@ -22,7 +22,7 @@ This reference lists files, settings, installed software, and tasks that scripts
 |---|---|---|
 | Chocolatey `allowGlobalConfirmation` feature | `windows/install.ps1` | Enabled with `choco feature enable -n allowGlobalConfirmation -y` so later Chocolatey automation can run without confirmation prompts. |
 | Git global `user.name` / `user.email` | `windows/install.ps1` | If either value is missing, the installer prompts for it and writes the entered value with `git config --global`. Existing values are left unchanged. |
-| Chocolatey packages from `windows/applications/chocolatey/packages.config` | `windows/install.ps1` | Installed with `choco install ... --yes --no-progress --skip-if-not-installed`. This install step does not directly run `choco upgrade all`. |
+| Chocolatey packages from `windows/applications/chocolatey/packages.config` | `windows/install.ps1` | Processed with `choco install ... --yes --no-progress --skip-if-not-installed`. Verify actual install/skip results in Chocolatey output; this step does not directly run `choco upgrade all`. |
 | Windows Terminal | `windows/install.ps1` | Installed with `winget install --id Microsoft.WindowsTerminal` when `wt` is missing and `winget` exists. |
 
 ## Scheduled Tasks
