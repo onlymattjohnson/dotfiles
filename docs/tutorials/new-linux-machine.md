@@ -6,6 +6,7 @@ Use this walkthrough to install the Linux Git hook setup from this repository.
 
 - Git installed.
 - Bash available at `/usr/bin/env bash`.
+- The `gemini` CLI installed and configured if you want the installed `prepare-commit-msg` hook to generate commit messages. Hook installation succeeds without it.
 
 ## 1. Clone the repository
 
@@ -13,7 +14,7 @@ Run:
 
 ```bash
 cd "$HOME"
-git clone git@github.com:onlymattjohnson/dotfiles.git .dotfiles
+git clone https://github.com/onlymattjohnson/dotfiles.git .dotfiles
 cd .dotfiles
 ```
 

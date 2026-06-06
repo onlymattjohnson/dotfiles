@@ -7,7 +7,6 @@ Use this walkthrough to bootstrap a fresh Windows 10 or Windows 11 machine.
 - Administrator access.
 - Internet access.
 - Git for Windows installed.
-- Windows Developer Mode enabled if symlinks are needed later.
 
 ## 1. Clone the repository
 
@@ -15,7 +14,7 @@ Open PowerShell and run:
 
 ```powershell
 cd $HOME\Documents
-git clone git@github.com:onlymattjohnson/dotfiles.git
+git clone https://github.com/onlymattjohnson/dotfiles.git
 cd dotfiles
 ```
 
@@ -61,6 +60,9 @@ To validate Chocolatey auto-upgrade from the repository root, run:
 .\windows\validation\Validate-ChocoTask.ps1
 ```
 
+The validation script is interactive. It asks follow-up questions before
+starting the scheduled task or running a Chocolatey dry run.
+
 To immediately inspect the daily webpage task, check:
 
 ```powershell
@@ -79,4 +81,5 @@ Get-Content "$env:LOCALAPPDATA\DailyWebpage\run.log" -Tail 20
 - If `choco.exe` is not found after installation, close and reopen an Administrator PowerShell session, then rerun `.\windows\install.ps1`.
 - If Windows Terminal does not install automatically, install it manually from the Microsoft Store.
 - The installer currently looks for the PowerShell profile at `windows/user-profile/Microsoft.PowerShell_profile.ps1` and skips profile setup when that source file is missing. Future implementation can decide whether to move the profile there or update the script.
+- Windows Developer Mode is only needed for future symlink-based workflows, not this installer path.
 - If scheduled tasks are missing, rerun `.\windows\install.ps1` from an Administrator PowerShell session.
