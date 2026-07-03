@@ -38,6 +38,7 @@ Expected result:
   install/skip results in the Chocolatey output.
 - Windows Terminal is installed when `winget` is available.
 - If Git global `user.name` or `user.email` is missing, the installer prompts for it and sets it when provided; blank responses are skipped.
+- Git global `pull.ff=only` is configured to prevent accidental pull merge commits.
 - The Chocolatey auto-upgrade scheduled task is created.
 - The daily webpage scheduled task is installed or updated.
 - Any outdated Chocolatey packages are reported with a manual `choco upgrade all` suggestion.

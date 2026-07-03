@@ -35,6 +35,7 @@ Expected result:
 - `linux/install.sh` runs.
 - Git hooks from `linux/git-hooks/` are linked into `$HOME/.git_hooks`.
 - Git global `core.hooksPath` is set to `$HOME/.git_hooks`.
+- Git global `pull.ff=only` is configured to prevent accidental pull merge commits.
 
 ## 3. Verify Git hooks
 
@@ -42,12 +43,14 @@ Run:
 
 ```bash
 git config --global core.hooksPath
+git config --global pull.ff
 ls -la "$HOME/.git_hooks"
 ```
 
 Expected result:
 
 - `git config --global core.hooksPath` prints `/home/<user>/.git_hooks` or the equivalent home path.
+- `git config --global pull.ff` prints `only`.
 - `prepare-commit-msg` is present and executable.
 
 ## Recovery notes
