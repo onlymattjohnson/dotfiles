@@ -13,6 +13,7 @@ using them.
 | Set up a new Windows machine | [New Windows machine](docs/tutorials/new-windows-machine.md) |
 | Set up a new Linux machine | [New Linux machine](docs/tutorials/new-linux-machine.md) |
 | Install or update the daily webpage task | [Install daily webpage task](docs/how-to/install-daily-webpage-task.md) |
+| Install or update the Kobo Calibre auto-launch task | [Install Kobo Calibre auto-launch](docs/how-to/install-kobo-calibre-auto-launch.md) |
 | Install Linux Git hooks | [Install Git hooks](docs/how-to/install-git-hooks.md) |
 | Look up scripts and generated files | [Scripts reference](docs/reference/scripts.md) |
 

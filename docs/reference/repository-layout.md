@@ -12,6 +12,7 @@ This reference lists the main files and directories in this dotfiles repository.
 | `windows/Microsoft.PowerShell_profile.ps1` | Tracked PowerShell profile file. Current `windows/install.ps1` does not copy this file because it looks for `windows/user-profile/Microsoft.PowerShell_profile.ps1` instead. |
 | `windows/automation/Schedule-ChocoUpgrade.ps1` | Chocolatey auto-upgrade task scheduler. It creates or updates the `Chocolatey Auto Upgrade` scheduled task. |
 | `windows/automation/daily-webpage/` | Daily webpage scheduled task scripts and XML. The installer copies the launcher scripts to `C:\Scripts` and registers `OpenDailyPageOnUnlock`. |
+| `windows/automation/kobo-calibre-auto-launch/` | Kobo e-reader scheduled task scripts. The installer copies the watcher to `C:\Scripts\KoboCalibreAutoLaunch` and registers `Launch Calibre when Kobo connected`. |
 | `windows/validation/Validate-ChocoTask.ps1` | Interactive validator for the Chocolatey auto-upgrade scheduled task. It can optionally start the task and run a Chocolatey dry run. |
 | `linux/` | Linux Git hook installer and hook scripts. |
 | `linux/install.sh` | Installs Linux Git hooks into `$HOME/.git_hooks`; the source path assumes this repository is checked out at `$HOME/.dotfiles`. |

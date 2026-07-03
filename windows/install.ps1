@@ -289,6 +289,35 @@ if (Test-Path $dailyTaskInstaller) {
 }
 #endregion
 
+#region Setup Kobo Calibre Auto-Launch Automation
+Write-Host ""
+Write-Host "📚 Setting up Kobo Calibre auto-launch..." -ForegroundColor Green
+
+$koboCalibreInstaller = Join-Path $scriptDir "automation\kobo-calibre-auto-launch\install.ps1"
+$koboCalibreTaskName  = "Launch Calibre when Kobo connected"
+
+if (Test-Path $koboCalibreInstaller) {
+    try {
+        $existingTask = Get-ScheduledTask -TaskName $koboCalibreTaskName -ErrorAction SilentlyContinue
+        if ($existingTask) {
+            Write-Host "ℹ️ Task '$koboCalibreTaskName' already exists; updating to ensure latest watcher..." -ForegroundColor Cyan
+        } else {
+            Write-Host "🔌 Installing scheduled task '$koboCalibreTaskName'..." -ForegroundColor Yellow
+        }
+
+        & $koboCalibreInstaller -TaskName $koboCalibreTaskName
+        Write-Host "✅ Kobo Calibre auto-launch task installed/updated successfully." -ForegroundColor Green
+        Write-Host "   📂 Scripts at C:\Scripts\KoboCalibreAutoLaunch; 📝 Logs at %LOCALAPPDATA%\\KoboCalibreAutoLaunch\\watcher.log" -ForegroundColor Gray
+    }
+    catch {
+        Write-Host "⚠️  Failed to setup Kobo Calibre auto-launch: $($_.Exception.Message)" -ForegroundColor Yellow
+        Write-Host "   ➡️ Install Calibre first, then run manually: .\\automation\\kobo-calibre-auto-launch\\install.ps1" -ForegroundColor Gray
+    }
+} else {
+    Write-Host "⚠️  Kobo Calibre installer not found at '$koboCalibreInstaller'" -ForegroundColor Yellow
+}
+#endregion
+
 #region Check for package updates
 Write-Host "🔄 Checking for package updates..." -ForegroundColor Cyan
 try {
