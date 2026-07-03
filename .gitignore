@@ -4,6 +4,9 @@ espanso/match/personal.yml
 espanso/match/*-private.yml
 espanso/match/*-sensitive.yml
 
+# Local Git worktrees
+.worktrees/
+
 # Just in case someone names them differently
 espanso/match/*password*
 espanso/match/*secret*
