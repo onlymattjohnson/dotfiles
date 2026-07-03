@@ -194,6 +194,9 @@ try {
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
         Write-Host "⚠️  Git is not installed or not in PATH. Skipping Git configuration." -ForegroundColor Yellow
     } else {
+        & git config --global pull.ff only
+        Write-Host "✅ Git global pull.ff set to 'only'." -ForegroundColor Green
+
         # Check if user.name is already set globally
         $currentGitUserName = & git config --global user.name 2>$null
         

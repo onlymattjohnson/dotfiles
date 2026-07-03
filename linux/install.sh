@@ -89,6 +89,10 @@ info "Setting Git core.hooksPath to $HOOKS_TARGET_DIR..."
 git config --global core.hooksPath "$HOOKS_TARGET_DIR"
 success "Git hooksPath configured"
 
+info "Setting Git pull.ff to only..."
+git config --global pull.ff only
+success "Git pull.ff configured"
+
 # ─────────────────────────────────────────────────────────────────────────────
 #  🎉 Done!
 # ─────────────────────────────────────────────────────────────────────────────
