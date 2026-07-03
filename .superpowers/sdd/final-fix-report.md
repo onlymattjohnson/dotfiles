@@ -1,0 +1,3 @@
+- Fixed the two awkward `pull.ff` side-effect descriptions in `docs/reference/scripts.md`.
+- Verified with `rg -n "pull\.ff.*only" docs/reference/scripts.md` and `git diff --check`.
+- Commit created: `docs: clarify git pull policy wording`.
