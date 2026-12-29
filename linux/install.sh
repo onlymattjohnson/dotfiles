@@ -43,7 +43,14 @@ error() {
 #  🔍 Pre-flight Checks
 # ─────────────────────────────────────────────────────────────────────────────
 
-[ -d "$HOOKS_SOURCE_DIR" ] || error "Hooks source directory not found: $HOOKS_SOURCE_DIR"
+info "Setting Git pull.ff to only..."
+git config --global pull.ff only
+success "Git pull.ff configured"
+
+if ! compgen -G "$HOOKS_SOURCE_DIR/*" > /dev/null; then
+  info "No Git hooks to install"
+  exit 0
+fi
 info "Found hooks in $HOOKS_SOURCE_DIR"
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -88,10 +95,6 @@ done
 info "Setting Git core.hooksPath to $HOOKS_TARGET_DIR..."
 git config --global core.hooksPath "$HOOKS_TARGET_DIR"
 success "Git hooksPath configured"
-
-info "Setting Git pull.ff to only..."
-git config --global pull.ff only
-success "Git pull.ff configured"
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  🎉 Done!
